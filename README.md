@@ -101,3 +101,4 @@ aún consuman los endpoints viejos:
 8. **Performance**: paralelismo en ingesta, caching, observabilidad.
 # rag-zdc-v2
 # rag-zdc-v2
+# rag-zdc-v2
