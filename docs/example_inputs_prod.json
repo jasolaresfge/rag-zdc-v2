@@ -1,0 +1,512 @@
+{
+  "_meta": {
+    "description": "Ejemplos de inputs para los endpoints del API en PRODUCCIÓN. Las queries están construidas a partir del contenido real indexado (176 documentos bajo /srv/zonaconocimiento/documents/Documentos/, principalmente PDFs de JURÍDICO Y COBROS, MERCADEO ESTRATÉGICO FGE y 'prueba no tocar'). Para inspeccionar el corpus completo: GET /documents.",
+    "base_url": "https://REPLACE_WITH_PROD_HOST",
+    "auth_header": {
+      "x-api-key": "REPLACE_WITH_PROD_API_KEY"
+    },
+    "indexed_total": 176,
+    "thematic_groups": {
+      "juridico_cobros": "archivo para procedmiento de calculo, INSTRUCTIVO DE MARCADOR AUTOMÁTICO EN UCONTACT, INSTRUCTIVO IMPRESIÓN DE PAGARE PARA GESTORES DE COBROS, INSTRUCTIVO PARA SOLICITUD DE EXONERACIÓN DE CAPITAL CARTERA, INSTRUCTIVO SOLICITUD DE RECIBOS CREDITOS CARTERA CASTIGADA AUTOMY, INSTRUCTIVO SOLICITUD DE RECIBOS POR CONVENIO DE PAGO",
+      "juridico_legal": "ATENCION A ENTIDADES GUBERNAMENTALES Y MUNICIPALES, FORMATO DEVOLUCIÓN/RECEPCION DE DOCUMENTOS EN GARANTÍA, INSTRUCTIVO AMPLIACIONES DE HIPOTECAS AUTOMY, INSTRUCTIVO DE RENOVACIÓN DE HIPOTECAS EN AUTOMY, INSTRUCTIVO PARA SOLICITUD VERIFICACIÓN DE GARANTÍAS, INSTRUCTIVO SOLICITUD DE PAGARÉ EN AUTOMY, INSTRUCTIVO SOLICITUD DE RESCISION Y CARTA DE PAGO, INSTRUCTIVO SOLICITUD DE INFORMACION LEGAL PARA CUOTAS GENESIS COMERCIO",
+      "seguros_asistencias": "DECLARACION DEL RECLAMANTE - CUENTAS MASIVAS - POLIZA SEGURO DE VIDA, DOCUMENTO ESPECIAL SEGURO SOBRE SALDOS, DOCUMENTO ESPECIAL SEGUROS VOLUNTARIOS Y ASISTENCIAS, FORMATO CARTA AUTORIZACION REINTEGRO REMESAS, FORMULARIO DE CAMBIOS CONFIO, FUNERARIAS SEGUROS UNIVERSALES, INSTRUCTIVO CAMBIO DE BENEFICIARIO DE SEGURO EN AUTOMY, INSTRUCTIVO DE PAGO DE REMESAS POR ATM, INSTRUCTIVO PARA LLENADO DE FORMULARIO FEIC PARA REMESAS, INSTRUCTIVO RECLAMOS SEGURO DE VIDA CANCER ACCIDENTES PERSONALES Y NEGOCIO PROTEGIDO EN AUTOMY, INSTRUCTIVO SEGURO SOBRE SALDOS PERSONAS FUERA DE COBERTURA POR EDAD RAÍZ",
+      "productos_tradicionales": "FUNCINALIDADES APPSIP GERENTE GRUPAL, FUNCIONALIDADES APPSIP COORDINADOR GRUPAL, FUNCIONALIDADES APPSIP PROMOTOR GRUPAL, INSTRUCTIVO FUNCIONALIDADES APPSIP METODOLOGÍA INDIVIDUAL (PERFIL GERENTE / PROMOTOR), INSTRUCTIVO CANJE DE PREMIO PROGRAMA DE LEALTAD ESTRELLAS, INSTRUCTIVO CONSULTAS BYTE ABASTO, INSTRUCTIVO DE COMUNICACION ESTRATEGICA SERVICIOS CREATIVOS EN AUTOMY, INSTRUCTIVO DESVINCULACIÓN DE DISPOSITIVOS GENESIS EFECTIVO, INSTRUCTIVO INGRESO DE SOLICITUD DE ABASTO EN GFORMS, INSTRUCTIVO PARA SOLICITUD DEL CRÉDITO AKISÍ EFECTIVO, INSTRUCTIVO PARA USO DE PLATAFORMA REFERIDOS PARA ROL ALIADOS, INSTRUCTIVO SAC MODULO DE ENTREGA DE PRODUCTOS, INSTRUCTIVO USUARIO ASESORA / MASTER ABASTO WEB",
+      "modelos_desarrollo": "DOCUMENTO ESPECIAL CAMPAÑAS DE PROMOCIONES DE MERCADEO, INSTRUCTIVO CONSULTA DE TOKEN MANUAL, INSTRUCTIVO TABLEROS POWER BI RUTA DE DESARROLLO, INSTRUCTIVO USO DE LA PLATAFORMA REFERIDOS ASISTENTES DE DESARROLLO",
+      "activacion_fidelizacion": "INSTRUCTIVO PARA ENVIO Y DISTRIBUCION DE PREMIOS Y PROMOCIONALES MERCADEO, INSTRUCTIVO PLATAFORMA DE REFERIDOS, INSTRUCTIVO SOLICITUD DE CAMPANAS OFFERCRAFT, INSTRUCTIVO ATENCIÓN DE QUEJAS LIBRO DE LA DIACO",
+      "vivienda_calidad_vida": "INSTRUCTIVO TRASLADO DE DOCUMENTACIÓN VIVIENDA GRUPAL INDIVIDUAL",
+      "smartrisk_zenit": "AnalisisZenit, AnálísisZenit, avances smart-risk, analisis_garantias, analisis_reporte_ejecutivo (v1/v2/v3)",
+      "estandares_tecnicos": "Advanced SQL, ESTANDAR PARA PROYECTOS Y REPOSITORIOS, CV JuanAntonioSolares, CKA1769656232, image.png",
+      "estudios_mercado": "INSTRUCTIVO PARA PROCESO DE REQUERIMIENTO DE ESTUDIO DE MERCADO, INSTRUCTIVO INGRESO DE SOLICITUD EN GFORMS"
+    }
+  },
+
+  "POST /ingest": {
+    "_note": "Por defecto el endpoint devuelve {job_id, status:'running', poll} y procesa en background. Para comportamiento síncrono (legacy) usar ?wait=true.",
+    "ingest_all": {
+      "source": "all",
+      "incremental": true
+    },
+    "ingest_filesystem_only": {
+      "source": "filesystem",
+      "incremental": true
+    },
+    "ingest_juridico_cobros": {
+      "source": "filesystem",
+      "directory": "/srv/zonaconocimiento/documents/Documentos/JURÍDICO Y COBROS/COBROS",
+      "incremental": true
+    },
+    "ingest_juridico_legal": {
+      "source": "filesystem",
+      "directory": "/srv/zonaconocimiento/documents/Documentos/JURÍDICO Y COBROS/JURÍDICO",
+      "incremental": true
+    },
+    "ingest_mercadeo_seguros": {
+      "source": "filesystem",
+      "directory": "/srv/zonaconocimiento/documents/Documentos/MERCADEO ESTRATÉGICO FGE/SEGUROS Y ASISTENCIAS",
+      "incremental": true
+    },
+    "ingest_mercadeo_productos_tradicionales": {
+      "source": "filesystem",
+      "directory": "/srv/zonaconocimiento/documents/Documentos/MERCADEO ESTRATÉGICO FGE/PRODUCTOS TRADICIONALES",
+      "incremental": true
+    },
+    "ingest_mercadeo_modelos_desarrollo": {
+      "source": "filesystem",
+      "directory": "/srv/zonaconocimiento/documents/Documentos/MERCADEO ESTRATÉGICO FGE/MODELOS DE DESARROLLO",
+      "incremental": true
+    },
+    "ingest_prueba_no_tocar": {
+      "source": "filesystem",
+      "directory": "/srv/zonaconocimiento/documents/Documentos/prueba no tocar",
+      "incremental": true
+    },
+    "full_reindex_prueba_no_tocar": {
+      "source": "filesystem",
+      "directory": "/srv/zonaconocimiento/documents/Documentos/prueba no tocar",
+      "incremental": false
+    },
+    "ingest_s3_only": {
+      "source": "s3",
+      "incremental": true
+    },
+    "ingest_synchronous_legacy": {
+      "_query_param": "?wait=true",
+      "source": "filesystem",
+      "directory": "/srv/zonaconocimiento/documents/Documentos/prueba no tocar/pdf",
+      "incremental": true
+    }
+  },
+
+  "GET /ingest/status/{job_id}": {
+    "_note": "Sondeo del estado de un job lanzado por POST /ingest. Reemplazar {job_id} con el valor devuelto.",
+    "curl_example": "curl -H 'x-api-key: REPLACE_WITH_PROD_API_KEY' https://REPLACE_WITH_PROD_HOST/ingest/status/abc123def456"
+  },
+
+  "GET /documents": {
+    "_note": "Lista paginada de documentos únicos indexados (un registro por file_id). 176 documentos totales en producción.",
+    "examples": {
+      "primeros_100": "/documents?limit=100&offset=0",
+      "pagina_2": "/documents?limit=100&offset=100",
+      "solo_pdf": "/documents?limit=50&mime_type=application/pdf",
+      "solo_xlsx": "/documents?limit=50&mime_type=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "solo_imagenes_png": "/documents?limit=50&mime_type=image/png",
+      "solo_filesystem": "/documents?limit=100&storage_origin=filesystem",
+      "buscar_instructivo": "/documents?search=instructivo&limit=50",
+      "buscar_seguro": "/documents?search=seguro&limit=50",
+      "buscar_appsip": "/documents?search=appsip&limit=20",
+      "buscar_hipotecas": "/documents?search=hipotecas&limit=20",
+      "buscar_garantia": "/documents?search=garantía&limit=20",
+      "buscar_pagare": "/documents?search=pagare&limit=20",
+      "buscar_remesas": "/documents?search=remesas&limit=20",
+      "buscar_akisi": "/documents?search=akisi&limit=20",
+      "buscar_byte": "/documents?search=byte&limit=20",
+      "buscar_abasto": "/documents?search=abasto&limit=20",
+      "buscar_referidos": "/documents?search=referidos&limit=20",
+      "buscar_automy": "/documents?search=automy&limit=20",
+      "buscar_cartera_castigada": "/documents?search=cartera%20castigada&limit=20",
+      "buscar_smartrisk": "/documents?search=smart-risk&limit=20",
+      "buscar_zenit": "/documents?search=zenit&limit=20",
+      "buscar_estandar": "/documents?search=estandar&limit=20",
+      "buscar_ofercraft": "/documents?search=offercraft&limit=10",
+      "seguros_pdf_solamente": "/documents?search=seguro&mime_type=application/pdf&limit=50"
+    }
+  },
+
+  "GET /documents/{file_id}": {
+    "_note": "Detalle de un documento + sus chunks. file_id debe ir URL-encoded.",
+    "examples": {
+      "detalle_advanced_sql": "/documents/ad2b52af-b7d9-5e78-b9ad-18f4a3ba756f",
+      "detalle_analisis_garantias": "/documents/ba221ea9-500b-5f89-a75e-ba4bdaebbd68",
+      "detalle_analisis_zenit": "/documents/c2026341-e2aa-58dc-9f8e-cb0a42b78a7a",
+      "detalle_seguro_sobre_saldos_con_texto": "/documents/fa5874ee-0611-587f-9991-fbc29925b300?include_text=true",
+      "detalle_seguros_voluntarios": "/documents/b5142387-dc92-5e14-8a3f-47a6521933b2",
+      "detalle_verificacion_garantias": "/documents/e9330093-9f7b-56d6-b592-d12839e6ee28?include_text=true",
+      "detalle_instructivo_akisi_pos": "/documents/b7da7649-91fb-58f3-bf5c-46e46a510198",
+      "detalle_ampliacion_hipotecas": "/documents/b66cc0bc-b40d-5e26-945c-35611be227f4"
+    },
+    "curl_examples": {
+      "seguro_saldos": "curl -H 'x-api-key: REPLACE_WITH_PROD_API_KEY' 'https://REPLACE_WITH_PROD_HOST/documents/fa5874ee-0611-587f-9991-fbc29925b300?include_text=true'",
+      "verificacion_garantias": "curl -H 'x-api-key: REPLACE_WITH_PROD_API_KEY' 'https://REPLACE_WITH_PROD_HOST/documents/e9330093-9f7b-56d6-b592-d12839e6ee28?include_text=false'"
+    }
+  },
+
+  "POST /chat": {
+    "cobros_calculo": {
+      "query": "¿Cuál es el procedimiento de cálculo descrito en el archivo de COBROS y qué variables intervienen?",
+      "session_id": "prod-cobros-001"
+    },
+    "cobros_marcador_ucontact": {
+      "query": "¿Cómo se utiliza el marcador automático en UCONTACT para gestionar cobros?",
+      "session_id": "prod-cobros-002"
+    },
+    "cobros_impresion_pagare": {
+      "query": "Pasos para imprimir un pagaré como gestor de cobros.",
+      "session_id": "prod-cobros-003"
+    },
+    "cobros_exoneracion_capital": {
+      "query": "¿Cómo se solicita una exoneración de capital de cartera?",
+      "session_id": "prod-cobros-004"
+    },
+    "cobros_recibos_cartera_castigada": {
+      "query": "Procedimiento para solicitar recibos de créditos en cartera castigada desde AUTOMY.",
+      "session_id": "prod-cobros-005"
+    },
+    "cobros_convenio_pago": {
+      "query": "¿Cómo se solicitan recibos por convenio de pago en créditos estatus cartera castigada?",
+      "session_id": "prod-cobros-006"
+    },
+    "juridico_entidades_gubernamentales": {
+      "query": "¿Cómo se atienden requerimientos de entidades gubernamentales y municipales?",
+      "session_id": "prod-juridico-001"
+    },
+    "juridico_devolucion_garantia_firmas": {
+      "query": "Pasos para llenar el formato de devolución de documentos entregados en garantía (firmas).",
+      "session_id": "prod-juridico-002"
+    },
+    "juridico_recepcion_garantia": {
+      "query": "¿Qué información requiere el formato de recepción de documentos entregados en garantía?",
+      "session_id": "prod-juridico-003"
+    },
+    "juridico_ampliacion_hipotecas": {
+      "query": "Procedimiento para ampliar hipotecas en AUTOMY.",
+      "session_id": "prod-juridico-004"
+    },
+    "juridico_renovacion_hipotecas": {
+      "query": "¿Cómo se renueva una hipoteca dentro de AUTOMY?",
+      "session_id": "prod-juridico-005"
+    },
+    "juridico_verificacion_garantias": {
+      "query": "¿Cómo se solicita la verificación de garantías y qué se valida en el proceso?",
+      "session_id": "prod-juridico-006"
+    },
+    "juridico_solicitud_pagare": {
+      "query": "Pasos para solicitar un pagaré en AUTOMY.",
+      "session_id": "prod-juridico-007"
+    },
+    "juridico_rescision_carta_pago": {
+      "query": "¿Cómo se solicita una rescisión y la carta de pago?",
+      "session_id": "prod-juridico-008"
+    },
+    "juridico_legal_genesis_comercio": {
+      "query": "¿Cómo se solicita información legal para cuotas Genesis Comercio?",
+      "session_id": "prod-juridico-009"
+    },
+    "seguros_declaracion_reclamante_vida": {
+      "query": "¿Cómo se llena la declaración del reclamante para una póliza de seguro de vida en cuentas masivas?",
+      "session_id": "prod-seguros-001"
+    },
+    "seguros_documento_saldos": {
+      "query": "Resume el documento especial de seguro sobre saldos y sus coberturas.",
+      "session_id": "prod-seguros-002"
+    },
+    "seguros_voluntarios_asistencias": {
+      "query": "¿Qué seguros voluntarios y asistencias ofrece la organización?",
+      "session_id": "prod-seguros-003"
+    },
+    "seguros_carta_reintegro_remesas": {
+      "query": "¿Cómo se diligencia la carta de autorización de reintegro de efectivo por pago de remesas?",
+      "session_id": "prod-seguros-004"
+    },
+    "seguros_formulario_confio": {
+      "query": "¿Para qué sirve el formulario de cambios CONFIO y cómo se llena?",
+      "session_id": "prod-seguros-005"
+    },
+    "seguros_funerarias_universales": {
+      "query": "¿Qué cobertura ofrece el servicio de funerarias con Seguros Universales?",
+      "session_id": "prod-seguros-006"
+    },
+    "seguros_cambio_beneficiario": {
+      "query": "Pasos para cambiar el beneficiario de un seguro en AUTOMY.",
+      "session_id": "prod-seguros-007"
+    },
+    "seguros_pago_remesas_atm": {
+      "query": "¿Cómo se realiza el pago de remesas por ATM?",
+      "session_id": "prod-seguros-008"
+    },
+    "seguros_formulario_feic_remesas": {
+      "query": "¿Cómo se llena el formulario FEIC para remesas en la web PAY AKISI?",
+      "session_id": "prod-seguros-009"
+    },
+    "seguros_reclamos_vida_cancer": {
+      "query": "¿Cómo se gestionan reclamos de seguro de vida, cáncer, accidentes personales y negocio protegido en AUTOMY?",
+      "session_id": "prod-seguros-010"
+    },
+    "seguros_saldos_fuera_cobertura_edad": {
+      "query": "¿Qué se hace cuando una persona queda fuera de cobertura por edad en seguro sobre saldos?",
+      "session_id": "prod-seguros-011"
+    },
+    "productos_appsip_gerente": {
+      "query": "Funcionalidades de APPSIP para el rol Gerente Grupal.",
+      "session_id": "prod-productos-001"
+    },
+    "productos_appsip_coordinador": {
+      "query": "Funcionalidades de APPSIP para el rol Coordinador Grupal.",
+      "session_id": "prod-productos-002"
+    },
+    "productos_appsip_promotor": {
+      "query": "Funcionalidades de APPSIP para el rol Promotor Grupal.",
+      "session_id": "prod-productos-003"
+    },
+    "productos_appsip_individual_gerente_sucursal": {
+      "query": "Funcionalidades de APPSIP en metodología individual para Gerente de Sucursal.",
+      "session_id": "prod-productos-004"
+    },
+    "productos_appsip_individual_promotor": {
+      "query": "Funcionalidades de APPSIP en metodología individual para Promotor de Desarrollo.",
+      "session_id": "prod-productos-005"
+    },
+    "productos_canje_estrellas": {
+      "query": "¿Cómo se canjea un premio del programa de lealtad Estrellas?",
+      "session_id": "prod-productos-006"
+    },
+    "productos_consultas_byte_abasto": {
+      "query": "¿Cómo se realizan consultas en BYTE Abasto?",
+      "session_id": "prod-productos-007"
+    },
+    "productos_comunicacion_servicios_creativos": {
+      "query": "¿Cómo se solicita comunicación estratégica de servicios creativos en AUTOMY?",
+      "session_id": "prod-productos-008"
+    },
+    "productos_desvinculacion_genesis_efectivo": {
+      "query": "Pasos para desvincular dispositivos de Genesis Efectivo.",
+      "session_id": "prod-productos-009"
+    },
+    "productos_solicitud_abasto_gforms": {
+      "query": "¿Cómo se ingresa una solicitud de abasto en GForms?",
+      "session_id": "prod-productos-010"
+    },
+    "productos_credito_akisi_efectivo": {
+      "query": "Pasos para solicitar el crédito AKISÍ Efectivo.",
+      "session_id": "prod-productos-011"
+    },
+    "productos_plataforma_referidos_aliados": {
+      "query": "¿Cómo usan los aliados la plataforma de referidos?",
+      "session_id": "prod-productos-012"
+    },
+    "productos_sac_entrega_productos": {
+      "query": "Describe el módulo SAC de entrega de productos.",
+      "session_id": "prod-productos-013"
+    },
+    "productos_asesora_web_abasto": {
+      "query": "¿Cómo se usa el usuario Asesora en la web Abasto?",
+      "session_id": "prod-productos-014"
+    },
+    "modelos_campanas_promociones": {
+      "query": "¿Qué establece el documento especial de campañas de promociones de mercadeo?",
+      "session_id": "prod-modelos-001"
+    },
+    "modelos_consulta_token_manual": {
+      "query": "¿Cómo se realiza la consulta de token manual?",
+      "session_id": "prod-modelos-002"
+    },
+    "modelos_power_bi_ruta_desarrollo": {
+      "query": "¿Cómo se usan los tableros Power BI de Ruta de Desarrollo?",
+      "session_id": "prod-modelos-003"
+    },
+    "modelos_referidos_asistentes": {
+      "query": "¿Cómo usan los asistentes de desarrollo la plataforma de referidos?",
+      "session_id": "prod-modelos-004"
+    },
+    "activacion_envio_premios": {
+      "query": "Procedimiento para envío y distribución de premios y promocionales de mercadeo.",
+      "session_id": "prod-activacion-001"
+    },
+    "activacion_plataforma_referidos": {
+      "query": "¿Cómo funciona la plataforma de referidos para activación y fidelización?",
+      "session_id": "prod-activacion-002"
+    },
+    "activacion_offercraft": {
+      "query": "¿Cómo se solicitan campañas en OfferCraft?",
+      "session_id": "prod-activacion-003"
+    },
+    "activacion_quejas_diaco": {
+      "query": "¿Cómo se atienden quejas registradas en el libro de la DIACO?",
+      "session_id": "prod-activacion-004"
+    },
+    "vivienda_traslado_documentacion": {
+      "query": "Pasos para el traslado de documentación entre vivienda grupal e individual.",
+      "session_id": "prod-vivienda-001"
+    },
+    "analisis_zenit": {
+      "query": "Resume el análisis de Zenit disponible en producción.",
+      "session_id": "prod-zenit-001"
+    },
+    "smartrisk_avances": {
+      "query": "¿Cuáles son los avances reportados de smart-risk?",
+      "session_id": "prod-smartrisk-001"
+    },
+    "smartrisk_analisis_garantias": {
+      "query": "¿Cómo se realiza el análisis de garantías en SmartRisk?",
+      "session_id": "prod-smartrisk-002"
+    },
+    "smartrisk_reporte_ejecutivo": {
+      "query": "Resume el análisis del reporte ejecutivo (versiones v1, v2 y v3).",
+      "session_id": "prod-smartrisk-003"
+    },
+    "tecnico_advanced_sql": {
+      "query": "Resume los temas principales del documento Advanced SQL.",
+      "session_id": "prod-tecnico-001"
+    },
+    "tecnico_estandar_proyectos": {
+      "query": "¿Cuál es el estándar para proyectos y repositorios?",
+      "session_id": "prod-tecnico-002"
+    },
+    "akisi_pos_admin": {
+      "query": "¿Cómo se administra un POS en AKISI Pago Web?",
+      "session_id": "prod-akisi-001"
+    },
+    "estudio_mercado_proceso": {
+      "query": "¿Cuál es el proceso para requerir un estudio de mercado?",
+      "session_id": "prod-estudio-001"
+    },
+    "con_filtros_pdf": {
+      "query": "Dame un resumen ejecutivo de los seguros y asistencias disponibles",
+      "session_id": "prod-filtros-001",
+      "filters": {
+        "file_types": ["pdf"]
+      }
+    },
+    "compat_rag_answer": {
+      "query": "¿Cuáles son los pasos para ampliar una hipoteca en AUTOMY?",
+      "usuario": "juan.solares",
+      "company_owner": 1
+    }
+  },
+
+  "POST /chat/v2": {
+    "seguros_comparacion_saldos_voluntarios": {
+      "query": "Compara el documento especial de seguro sobre saldos con el de seguros voluntarios y asistencias: ¿en qué se diferencian alcance y beneficiarios?",
+      "session_id": "v2-prod-seguros-001"
+    },
+    "seguros_reclamos_flujo_completo": {
+      "query": "Detalla el flujo completo para gestionar reclamos de seguro de vida, cáncer, accidentes y negocio protegido en AUTOMY incluyendo documentos requeridos.",
+      "session_id": "v2-prod-seguros-002"
+    },
+    "seguros_remesas_unificado": {
+      "query": "Unifica todos los procedimientos relacionados con remesas: pago por ATM, formulario FEIC en PAY AKISI y carta de autorización de reintegro.",
+      "session_id": "v2-prod-seguros-003",
+      "filters": {
+        "file_types": ["pdf"]
+      }
+    },
+    "juridico_hipotecas_ciclo_completo": {
+      "query": "Combina los instructivos de ampliación y renovación de hipotecas en AUTOMY: ¿cuál es el ciclo completo de una hipoteca?",
+      "session_id": "v2-prod-juridico-001"
+    },
+    "juridico_garantias_completo": {
+      "query": "Cruza el instructivo de verificación de garantías con los formatos de devolución y recepción de documentos en garantía.",
+      "session_id": "v2-prod-juridico-002"
+    },
+    "juridico_pagare_proceso_total": {
+      "query": "Describe el proceso completo del pagaré: solicitud en AUTOMY más impresión para gestores de cobros.",
+      "session_id": "v2-prod-juridico-003"
+    },
+    "cobros_cartera_castigada_completo": {
+      "query": "Resume todo el proceso para créditos en cartera castigada: recibos por AUTOMY, recibos por convenio de pago y exoneración de capital.",
+      "session_id": "v2-prod-cobros-001"
+    },
+    "productos_appsip_comparacion_roles": {
+      "query": "Compara las funcionalidades de APPSIP para los roles Gerente, Coordinador y Promotor en metodología grupal.",
+      "session_id": "v2-prod-productos-001"
+    },
+    "productos_appsip_grupal_vs_individual": {
+      "query": "Compara las funcionalidades de APPSIP en metodología grupal contra la metodología individual.",
+      "session_id": "v2-prod-productos-002"
+    },
+    "productos_abasto_flujo_unificado": {
+      "query": "Unifica todo el ciclo de Abasto: ingreso de solicitud en GForms, consultas en BYTE Abasto y usuarios Asesora/Master de la web.",
+      "session_id": "v2-prod-productos-003"
+    },
+    "productos_referidos_360": {
+      "query": "Integra la operación de la plataforma de referidos desde tres ángulos: aliados, asistentes de desarrollo y activación/fidelización.",
+      "session_id": "v2-prod-productos-004"
+    },
+    "akisi_ciclo_completo": {
+      "query": "Describe el ciclo AKISI: administración de POS en pago web, solicitud del crédito AKISÍ Efectivo y formulario FEIC para remesas.",
+      "session_id": "v2-prod-akisi-001"
+    },
+    "mercadeo_activacion_integral": {
+      "query": "Describe la activación y fidelización de marca: envío de premios, plataforma de referidos y solicitud de campañas en OfferCraft.",
+      "session_id": "v2-prod-mercadeo-001"
+    },
+    "modelos_desarrollo_completo": {
+      "query": "Combina los instructivos de modelos de desarrollo: campañas de promociones, consulta de token manual y tableros Power BI de Ruta de Desarrollo.",
+      "session_id": "v2-prod-modelos-001"
+    },
+    "smartrisk_documentacion_completa": {
+      "query": "Recopila toda la información disponible sobre SmartRisk en producción: avances, análisis de garantías y reportes ejecutivos v1/v2/v3.",
+      "session_id": "v2-prod-smartrisk-001",
+      "filters": {
+        "file_types": ["pdf"]
+      }
+    },
+    "consulta_corta": {
+      "query": "¿Qué es AUTOMY?"
+    },
+    "con_filtros_solo_pdf": {
+      "query": "Resumen ejecutivo de los productos tradicionales de FGE",
+      "session_id": "v2-prod-filtros-001",
+      "filters": {
+        "file_types": ["pdf"]
+      }
+    },
+    "con_rango_fechas_2025_q4": {
+      "query": "Instructivos publicados o actualizados en el cuarto trimestre de 2025",
+      "session_id": "v2-prod-filtros-002",
+      "filters": {
+        "file_types": ["pdf"],
+        "date_from": "2025-10-01T00:00:00",
+        "date_to": "2025-12-31T23:59:59"
+      }
+    },
+    "con_rango_fechas_2026_inicio": {
+      "query": "Documentos actualizados entre enero y mayo de 2026",
+      "session_id": "v2-prod-filtros-003",
+      "filters": {
+        "file_types": ["pdf"],
+        "date_from": "2026-01-01T00:00:00",
+        "date_to": "2026-05-31T23:59:59"
+      }
+    },
+    "filtros_excel_datos": {
+      "query": "¿Qué datos están disponibles en hojas de cálculo dentro del repositorio?",
+      "session_id": "v2-prod-filtros-004",
+      "filters": {
+        "file_types": ["xlsx", "csv"]
+      }
+    },
+    "filtros_imagenes": {
+      "query": "Encuentra imágenes adjuntas a la documentación.",
+      "session_id": "v2-prod-filtros-005",
+      "filters": {
+        "file_types": ["png", "jpg"]
+      }
+    },
+    "out_of_scope": {
+      "query": "¿Quién ganó el mundial de fútbol 2022?",
+      "session_id": "v2-prod-oos-001"
+    },
+    "smalltalk": {
+      "query": "Hola, buenos días",
+      "session_id": "v2-prod-smalltalk-001"
+    }
+  },
+
+  "GET /health": {
+    "_note": "GET sin body. Requiere header x-api-key.",
+    "curl_example": "curl -H 'x-api-key: REPLACE_WITH_PROD_API_KEY' https://REPLACE_WITH_PROD_HOST/health"
+  },
+
+  "curl_snippets": {
+    "ingest_background": "curl -X POST https://REPLACE_WITH_PROD_HOST/ingest -H 'x-api-key: REPLACE_WITH_PROD_API_KEY' -H 'Content-Type: application/json' -d '{\"source\":\"filesystem\",\"incremental\":true}'",
+    "ingest_synchronous": "curl -X POST 'https://REPLACE_WITH_PROD_HOST/ingest?wait=true' -H 'x-api-key: REPLACE_WITH_PROD_API_KEY' -H 'Content-Type: application/json' -d '{\"source\":\"filesystem\",\"directory\":\"/srv/zonaconocimiento/documents/Documentos/prueba no tocar/pdf\",\"incremental\":true}'",
+    "ingest_status": "curl -H 'x-api-key: REPLACE_WITH_PROD_API_KEY' https://REPLACE_WITH_PROD_HOST/ingest/status/REPLACE_WITH_JOB_ID",
+    "documents_list": "curl -H 'x-api-key: REPLACE_WITH_PROD_API_KEY' 'https://REPLACE_WITH_PROD_HOST/documents?limit=100&offset=0'",
+    "documents_search_seguros": "curl -H 'x-api-key: REPLACE_WITH_PROD_API_KEY' 'https://REPLACE_WITH_PROD_HOST/documents?search=seguro&limit=50'",
+    "documents_only_pdf": "curl -H 'x-api-key: REPLACE_WITH_PROD_API_KEY' 'https://REPLACE_WITH_PROD_HOST/documents?mime_type=application/pdf&limit=50'",
+    "document_detail": "curl -H 'x-api-key: REPLACE_WITH_PROD_API_KEY' 'https://REPLACE_WITH_PROD_HOST/documents/fa5874ee-0611-587f-9991-fbc29925b300?include_text=true'",
+    "chat": "curl -X POST https://REPLACE_WITH_PROD_HOST/chat -H 'x-api-key: REPLACE_WITH_PROD_API_KEY' -H 'Content-Type: application/json' -d '{\"query\":\"¿Cómo amplío una hipoteca en AUTOMY?\"}'",
+    "chat_v2": "curl -X POST https://REPLACE_WITH_PROD_HOST/chat/v2 -H 'x-api-key: REPLACE_WITH_PROD_API_KEY' -H 'Content-Type: application/json' -d '{\"query\":\"Compara los seguros sobre saldos y los seguros voluntarios\"}'",
+    "chat_v2_with_filters": "curl -X POST https://REPLACE_WITH_PROD_HOST/chat/v2 -H 'x-api-key: REPLACE_WITH_PROD_API_KEY' -H 'Content-Type: application/json' -d '{\"query\":\"Resume el instructivo de reclamos de seguro de vida en AUTOMY\",\"filters\":{\"file_types\":[\"pdf\"]}}'"
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "_meta": {
+    "description": "Ejemplos de inputs para los endpoints del API. Las queries están construidas a partir del contenido real indexado (297 documentos en /Users/juansolares/Downloads/ y subcarpetas /test, /_organizado/*). Para inspeccionar el corpus completo: GET /documents.",
+    "base_url": "http://localhost:44452",
+    "auth_header": {
+      "x-api-key": "kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4"
+    },
+    "indexed_total": 297,
+    "thematic_groups": {
+      "smartrisk": "Anexo Posicionamiento, Dercas - SmartRisk, Informe Prueba Campo 10mar2026, ManualUsuario_SmartRisk, análisis_garantías, mejoras_firmas, dictamen, riesgo_municipio_departamento, sobre_endeudamiento, Reports_snapshot, Datos SmartRisk Mora promotor",
+      "georisk": "Dercas - GeoRisk, ManualUsuario_GeoRisk, 21112025_RevisionesQa - GeoRisk",
+      "biorisk": "Dercas - BioRisk, Anexo Pantallas ANALISIS DE BIO RISK, Requerimientos de Qa BioRisk",
+      "jobmatcher": "Dercas - JobMatcher, Dercas - JobMatcher_firmado, ManualUsuario_JobMatcher, 10072025_E_JOBMACHER",
+      "zenit": "Dercas - Zenit, Dercas IT - Zenit, AnalísisZenit, ManualUsuario_Zenit, Guia Integracion Zenit Flutter, 04022026_E_ZENIT",
+      "instructivos_byte_akisi_walmart": "INSTRUCTIVO ANULACION DE CHEQUES EN BYTE, INSTRUCTIVO SOLICITUD DE UNIFORMES POR MEDIO DE WHATSAPP, INSTRUCTIVO ADMINISTRACIÓN DE POS EN AKISI PAGO WEB, INSTRUCTIVO AFILIACIÓN DE AKISÍ PAGO WEB Y APP, INSTRUCTIVO LLENADO DE HOJA DE RUTAS WALMART, Intructivo de Donaciones Walmart Claims DEM",
+      "manuales_procesos": "ISO_9001, Prevención de lavado de dinero, Modulo_Planificacion, PROCEDIMIENTO OPERACIONES DESARROLLO EN MOVIMIENTO, Presupuesto-ArqDiagramaFlujoAprobacion, extintor, ESTANDAR PARA PROYECTOS Y REPOSITORIOS",
+      "genesis_companion": "IDEAS GENESIS COMPANION, GCompanion_Estimacion_Tareas_Agente_IA, plan-companion",
+      "catalogos": "CATALOGO DE VEHÍCULOS 24 DE OCTUBRE 2025, CATÁLOGO DREAM & TRAVEL, Catálogo Herramienta Ruta del Desarrollo",
+      "comite_riesgos": "Comité de Riesgos - 1er Trimestre 2025 v2, Politicas básicas crédito, Politicas",
+      "datos_analitica": "Portafolio Innovacion Enero 2026, Ruta_Desarrollo_IA_2026, REGIONALIZACIÓN FGE OCT 2025, reporte-indicapital_COBAN, mtr-grt, Comparativos FECs Byte grupal y CG, Empleados_DPI, clientes_sin_duplicados",
+      "api_tecnica": "Documentación API 1 Actio, Guia_Integracion_Zenit_Flutter, integracionAppSip",
+      "rti_compliance": "DOCUMENTO RTI, Firmado - DOCUMENTO RTI ZC"
+    }
+  },
+
+  "POST /ingest": {
+    "_note": "Por defecto el endpoint devuelve {job_id, status:'running', poll} y procesa en background. Para comportamiento síncrono (legacy) usar ?wait=true.",
+    "ingest_all": {
+      "source": "all",
+      "incremental": true
+    },
+    "ingest_filesystem_only": {
+      "source": "filesystem",
+      "incremental": true
+    },
+    "ingest_test_directory": {
+      "source": "filesystem",
+      "directory": "/Users/juansolares/Downloads/test",
+      "incremental": true
+    },
+    "ingest_organizado_smartrisk": {
+      "source": "filesystem",
+      "directory": "/Users/juansolares/Downloads/_organizado/01_Trabajo_SmartRisk",
+      "incremental": true
+    },
+    "ingest_organizado_jobmatcher": {
+      "source": "filesystem",
+      "directory": "/Users/juansolares/Downloads/_organizado/04_Trabajo_JobMatcher",
+      "incremental": true
+    },
+    "ingest_organizado_datos_analitica": {
+      "source": "filesystem",
+      "directory": "/Users/juansolares/Downloads/_organizado/09_Datos_y_Analitica",
+      "incremental": true
+    },
+    "ingest_organizado_manuales": {
+      "source": "filesystem",
+      "directory": "/Users/juansolares/Downloads/_organizado/14_Manuales_y_Procesos",
+      "incremental": true
+    },
+    "full_reindex_test": {
+      "source": "filesystem",
+      "directory": "/Users/juansolares/Downloads/test",
+      "incremental": false
+    },
+    "ingest_s3_only": {
+      "source": "s3",
+      "incremental": true
+    },
+    "ingest_synchronous_legacy": {
+      "_query_param": "?wait=true",
+      "source": "filesystem",
+      "directory": "/Users/juansolares/Downloads/test",
+      "incremental": true
+    }
+  },
+
+  "GET /ingest/status/{job_id}": {
+    "_note": "Sondeo del estado de un job lanzado por POST /ingest. Reemplazar {job_id} con el valor devuelto.",
+    "curl_example": "curl -H 'x-api-key: kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4' http://localhost:44452/ingest/status/abc123def456"
+  },
+
+  "GET /documents": {
+    "_note": "Lista paginada de documentos únicos indexados (un registro por file_id). 297 documentos totales.",
+    "examples": {
+      "primeros_100": "/documents?limit=100&offset=0",
+      "pagina_2": "/documents?limit=100&offset=100",
+      "pagina_3": "/documents?limit=100&offset=200",
+      "solo_pdf": "/documents?limit=50&mime_type=application/pdf",
+      "solo_xlsx": "/documents?limit=50&mime_type=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "solo_docx": "/documents?limit=50&mime_type=application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "solo_csv": "/documents?limit=50&mime_type=text/csv",
+      "solo_imagenes_png": "/documents?limit=50&mime_type=image/png",
+      "solo_filesystem": "/documents?limit=100&storage_origin=filesystem",
+      "buscar_smartrisk": "/documents?search=smartrisk&limit=50",
+      "buscar_dercas": "/documents?search=dercas&limit=50",
+      "buscar_instructivo": "/documents?search=instructivo&limit=50",
+      "buscar_manual": "/documents?search=manual&limit=50",
+      "buscar_reporte": "/documents?search=reporte&limit=50",
+      "buscar_zenit": "/documents?search=zenit&limit=50",
+      "buscar_jobmatcher": "/documents?search=jobmatcher&limit=20",
+      "buscar_companion": "/documents?search=companion&limit=20",
+      "buscar_walmart": "/documents?search=walmart&limit=20",
+      "buscar_akisi": "/documents?search=akisi&limit=20",
+      "buscar_byte": "/documents?search=byte&limit=20",
+      "buscar_rti": "/documents?search=rti&limit=20",
+      "buscar_politicas": "/documents?search=politicas&limit=20",
+      "buscar_catalogo": "/documents?search=catálogo&limit=20",
+      "buscar_iso": "/documents?search=iso&limit=10",
+      "smartrisk_pdf_solamente": "/documents?search=smartrisk&mime_type=application/pdf&limit=50"
+    }
+  },
+
+  "GET /documents/{file_id}": {
+    "_note": "Detalle de un documento + sus chunks. file_id debe ir URL-encoded.",
+    "examples": {
+      "detalle_basico": "/documents/fa6b785e-152c-5253-9dcc-1e7c1fc019aa",
+      "detalle_con_texto_completo": "/documents/fa6b785e-152c-5253-9dcc-1e7c1fc019aa?include_text=true"
+    },
+    "curl_examples": {
+      "zenit_pdf": "curl -H 'x-api-key: kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4' http://localhost:44452/documents/fa6b785e-152c-5253-9dcc-1e7c1fc019aa",
+      "smartrisk_anexo_test": "curl -H 'x-api-key: kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4' 'http://localhost:44452/documents/{file_id}?include_text=false'"
+    }
+  },
+
+  "POST /chat": {
+    "smartrisk_posicionamiento": {
+      "query": "¿Cuál es el posicionamiento de SmartRisk y qué propuesta de valor ofrece?",
+      "session_id": "demo-smartrisk-001"
+    },
+    "smartrisk_dercas": {
+      "query": "Resume la propuesta de SmartRisk para Dercas: alcance, módulos y beneficios.",
+      "session_id": "demo-smartrisk-002"
+    },
+    "smartrisk_informe_campo": {
+      "query": "¿Qué resultados arrojó la prueba de campo de SmartRisk del 10 de marzo de 2026?",
+      "session_id": "demo-smartrisk-003"
+    },
+    "smartrisk_analisis_garantias": {
+      "query": "¿Cómo se realiza el análisis de garantías en SmartRisk y qué tipos de garantías acepta?",
+      "session_id": "demo-smartrisk-004"
+    },
+    "smartrisk_mejoras_firmas": {
+      "query": "¿Qué mejoras se han propuesto en el módulo de firmas de SmartRisk?",
+      "session_id": "demo-smartrisk-005"
+    },
+    "smartrisk_riesgo_geografico": {
+      "query": "¿Cómo se evalúa el riesgo por municipio o departamento en SmartRisk?",
+      "session_id": "demo-smartrisk-006"
+    },
+    "smartrisk_sobre_endeudamiento": {
+      "query": "¿Qué política aplica SmartRisk frente al sobre endeudamiento del cliente?",
+      "session_id": "demo-smartrisk-007"
+    },
+    "smartrisk_ocupaciones_riesgo": {
+      "query": "¿Qué ocupaciones se consideran de alto riesgo en SmartRisk?",
+      "session_id": "demo-smartrisk-008"
+    },
+    "smartrisk_mora_promotor": {
+      "query": "¿Qué datos de mora por promotor y sucursal maneja SmartRisk?",
+      "session_id": "demo-smartrisk-009"
+    },
+    "georisk_propuesta": {
+      "query": "Describe la propuesta de GeoRisk para Dercas y sus módulos principales.",
+      "session_id": "demo-georisk-001"
+    },
+    "georisk_manual": {
+      "query": "¿Cómo se usa GeoRisk? Resume los pasos del manual de usuario.",
+      "session_id": "demo-georisk-002"
+    },
+    "georisk_qa": {
+      "query": "¿Qué revisiones de QA se realizaron sobre GeoRisk en noviembre 2025?",
+      "session_id": "demo-georisk-003"
+    },
+    "biorisk_propuesta": {
+      "query": "Resume la propuesta de BioRisk para Dercas.",
+      "session_id": "demo-biorisk-001"
+    },
+    "biorisk_pantallas": {
+      "query": "¿Qué pantallas conforman el análisis de BioRisk?",
+      "session_id": "demo-biorisk-002"
+    },
+    "jobmatcher_propuesta": {
+      "query": "¿En qué consiste JobMatcher y qué propuesta se hizo para Dercas?",
+      "session_id": "demo-jobmatcher-001"
+    },
+    "jobmatcher_manual": {
+      "query": "Pasos para usar JobMatcher según el manual de usuario.",
+      "session_id": "demo-jobmatcher-002"
+    },
+    "zenit_propuesta": {
+      "query": "¿Qué ofrece Zenit y cuál es su propuesta para Dercas IT?",
+      "session_id": "demo-zenit-001"
+    },
+    "zenit_analisis": {
+      "query": "Resume el análisis de Zenit disponible en los documentos.",
+      "session_id": "demo-zenit-002"
+    },
+    "zenit_flutter": {
+      "query": "¿Cómo se integra Zenit con Flutter? Pasos clave de la guía.",
+      "session_id": "demo-zenit-003"
+    },
+    "instructivo_anulacion_cheques": {
+      "query": "Explica paso a paso el procedimiento para anular un cheque en BYTE.",
+      "session_id": "demo-instructivo-001"
+    },
+    "instructivo_uniformes": {
+      "query": "¿Cómo solicito uniformes a través de WhatsApp? Lista los pasos y requisitos.",
+      "session_id": "demo-instructivo-002"
+    },
+    "instructivo_akisi_pos": {
+      "query": "¿Cómo se administra un POS en AKISI Pago Web?",
+      "session_id": "demo-instructivo-003"
+    },
+    "instructivo_akisi_afiliacion": {
+      "query": "Pasos para afiliarse a AKISÍ Pago Web y App.",
+      "session_id": "demo-instructivo-004"
+    },
+    "instructivo_walmart_rutas": {
+      "query": "¿Cómo se llena la hoja de rutas de Walmart en Desarrollo en Movimiento?",
+      "session_id": "demo-instructivo-005"
+    },
+    "instructivo_walmart_donaciones": {
+      "query": "Procedimiento para registrar donaciones de Walmart en la aplicación Claims DEM.",
+      "session_id": "demo-instructivo-006"
+    },
+    "iso_9001": {
+      "query": "¿Qué certifica ISO 9001 y qué requisitos exige?",
+      "session_id": "demo-manual-001"
+    },
+    "prevencion_lavado_dinero": {
+      "query": "¿Qué medidas se aplican para la prevención de lavado de dinero?",
+      "session_id": "demo-manual-002"
+    },
+    "estandar_proyectos": {
+      "query": "¿Cuál es el estándar para proyectos y repositorios?",
+      "session_id": "demo-manual-003"
+    },
+    "modulo_planificacion": {
+      "query": "Describe el módulo de planificación y su flujo.",
+      "session_id": "demo-manual-004"
+    },
+    "comite_riesgos_q1_2025": {
+      "query": "¿Qué temas se trataron en el Comité de Riesgos del primer trimestre 2025?",
+      "session_id": "demo-comite-001"
+    },
+    "politicas_credito": {
+      "query": "¿Cuáles son las políticas básicas de crédito?",
+      "session_id": "demo-comite-002"
+    },
+    "plan_companion": {
+      "query": "¿En qué consiste el plan companion y qué incluye?",
+      "session_id": "demo-companion-001"
+    },
+    "genesis_companion_ideas": {
+      "query": "¿Qué ideas se han propuesto para Genesis Companion?",
+      "session_id": "demo-companion-002"
+    },
+    "companion_estimacion_tareas": {
+      "query": "¿Cómo se estiman las tareas del agente IA de GCompanion?",
+      "session_id": "demo-companion-003"
+    },
+    "catalogo_vehiculos": {
+      "query": "Lista los vehículos disponibles en el catálogo de octubre 2025.",
+      "session_id": "demo-catalogo-001"
+    },
+    "catalogo_dream_travel": {
+      "query": "¿Qué destinos ofrece el catálogo Dream & Travel?",
+      "session_id": "demo-catalogo-002"
+    },
+    "ruta_desarrollo": {
+      "query": "¿Cuál es la herramienta de Ruta del Desarrollo y para qué sirve?",
+      "session_id": "demo-catalogo-003"
+    },
+    "portafolio_innovacion": {
+      "query": "¿Qué proyectos forman parte del Portafolio de Innovación de enero 2026?",
+      "session_id": "demo-datos-001"
+    },
+    "ruta_desarrollo_ia_2026": {
+      "query": "¿Cuál es la Ruta de Desarrollo IA para 2026?",
+      "session_id": "demo-datos-002"
+    },
+    "regionalizacion_fge": {
+      "query": "¿Cómo está estructurada la regionalización FGE de octubre 2025?",
+      "session_id": "demo-datos-003"
+    },
+    "documentacion_api_actio": {
+      "query": "¿Qué endpoints expone la API de Actio y cómo se autentica?",
+      "session_id": "demo-api-001"
+    },
+    "documento_rti": {
+      "query": "¿Qué establece el documento RTI?",
+      "session_id": "demo-rti-001"
+    },
+    "con_filtros_pdf": {
+      "query": "Dame un resumen ejecutivo de SmartRisk",
+      "session_id": "demo-filtros-001",
+      "filters": {
+        "file_types": ["pdf"]
+      }
+    },
+    "compat_rag_answer": {
+      "query": "¿Cuáles son los pasos para anular un cheque?",
+      "usuario": "juan.solares",
+      "company_owner": 1
+    }
+  },
+
+  "POST /chat/v2": {
+    "smartrisk_comparacion": {
+      "query": "Compara el alcance de SmartRisk descrito en el anexo de posicionamiento contra la propuesta específica para Dercas.",
+      "session_id": "v2-smartrisk-001"
+    },
+    "smartrisk_metricas": {
+      "query": "¿Qué métricas, KPIs o indicadores se reportan en el informe de prueba de campo del 10 de marzo de 2026?",
+      "session_id": "v2-smartrisk-002"
+    },
+    "smartrisk_multidoc": {
+      "query": "Recopila toda la información disponible sobre SmartRisk: posicionamiento, propuesta para Dercas, manual de usuario y resultados de la prueba de campo.",
+      "session_id": "v2-smartrisk-003",
+      "filters": {
+        "file_types": ["pdf"]
+      }
+    },
+    "smartrisk_garantias_endeudamiento": {
+      "query": "Cruza el análisis de garantías con la política de sobre endeudamiento de SmartRisk: ¿cómo interactúan al evaluar un crédito?",
+      "session_id": "v2-smartrisk-004"
+    },
+    "smartrisk_minutas_firmas": {
+      "query": "Resume las decisiones tomadas en las minutas sobre mejoras de firmas de SmartRisk.",
+      "session_id": "v2-smartrisk-005"
+    },
+    "smartrisk_validacion_pruebas": {
+      "query": "¿Qué pruebas de validación se documentaron para SmartRisk y cuál fue su resultado?",
+      "session_id": "v2-smartrisk-006"
+    },
+    "smartrisk_reports_snapshot": {
+      "query": "Describe el snapshot de reports más reciente de SmartRisk.",
+      "session_id": "v2-smartrisk-007"
+    },
+    "georisk_vs_biorisk": {
+      "query": "Compara GeoRisk y BioRisk: alcance, casos de uso y diferencias clave en sus pantallas de análisis.",
+      "session_id": "v2-comparativo-001"
+    },
+    "productos_dercas_completo": {
+      "query": "Lista y resume todos los productos propuestos a Dercas (SmartRisk, GeoRisk, BioRisk, JobMatcher, Zenit) con su alcance.",
+      "session_id": "v2-dercas-001"
+    },
+    "zenit_integracion_completa": {
+      "query": "Detalla la integración de Zenit con Flutter y la propuesta para Dercas IT incluyendo análisis técnico.",
+      "session_id": "v2-zenit-001"
+    },
+    "instructivo_cheques_detalle": {
+      "query": "En el instructivo de anulación de cheques en BYTE: ¿qué validaciones se hacen antes de anular y qué roles intervienen?",
+      "session_id": "v2-instructivo-001"
+    },
+    "uniformes_flujo_completo": {
+      "query": "Detalla el flujo completo de solicitud de uniformes por WhatsApp incluyendo aprobaciones y tiempos de entrega.",
+      "session_id": "v2-instructivo-002"
+    },
+    "akisi_ciclo_completo": {
+      "query": "Explica el ciclo completo de AKISÍ Pago Web: afiliación, administración de POS y resolución de incidencias.",
+      "session_id": "v2-instructivo-003"
+    },
+    "walmart_procesos_unificado": {
+      "query": "Unifica los procedimientos relacionados con Walmart: llenado de hoja de rutas y registro de donaciones en Claims DEM.",
+      "session_id": "v2-instructivo-004"
+    },
+    "manuales_compliance": {
+      "query": "Resume los puntos clave de ISO 9001 y de prevención de lavado de dinero aplicables a la organización.",
+      "session_id": "v2-compliance-001"
+    },
+    "comite_riesgos_completo": {
+      "query": "Resume el Comité de Riesgos del primer trimestre 2025 y relaciónalo con las políticas básicas de crédito vigentes.",
+      "session_id": "v2-comite-001"
+    },
+    "companion_propuesta_integral": {
+      "query": "Describe Genesis Companion: ideas propuestas, estimación de tareas del agente IA y cobertura del plan companion.",
+      "session_id": "v2-companion-001"
+    },
+    "innovacion_y_ruta_ia": {
+      "query": "Combina el portafolio de innovación de enero 2026 con la Ruta de Desarrollo IA 2026: ¿qué proyectos están alineados?",
+      "session_id": "v2-datos-001"
+    },
+    "regionalizacion_y_indicapital": {
+      "query": "Cruza la regionalización FGE de octubre 2025 con el reporte indicapital de Cobán: ¿qué insights aparecen?",
+      "session_id": "v2-datos-002"
+    },
+    "catalogos_resumen": {
+      "query": "Resume los tres catálogos disponibles: vehículos, Dream & Travel y Ruta del Desarrollo.",
+      "session_id": "v2-catalogos-001"
+    },
+    "rti_completo": {
+      "query": "¿Qué establece el DOCUMENTO RTI y qué cambia en la versión firmada ZC?",
+      "session_id": "v2-rti-001"
+    },
+    "api_actio_integracion": {
+      "query": "Describe la documentación de la API de Actio y cómo se relaciona con la integración SIP de aplicación.",
+      "session_id": "v2-api-001"
+    },
+    "consulta_corta": {
+      "query": "¿Qué es SmartRisk?"
+    },
+    "con_filtros_solo_pdf": {
+      "query": "Resumen ejecutivo de los productos Dercas",
+      "session_id": "v2-filtros-001",
+      "filters": {
+        "file_types": ["pdf"]
+      }
+    },
+    "con_rango_fechas_marzo": {
+      "query": "Documentos sobre pruebas de campo de SmartRisk",
+      "session_id": "v2-filtros-002",
+      "filters": {
+        "file_types": ["pdf"],
+        "date_from": "2026-03-01T00:00:00",
+        "date_to": "2026-03-31T23:59:59"
+      }
+    },
+    "con_rango_fechas_q1_2026": {
+      "query": "Reportes generados en el primer trimestre de 2026",
+      "session_id": "v2-filtros-003",
+      "filters": {
+        "file_types": ["pdf"],
+        "date_from": "2026-01-01T00:00:00",
+        "date_to": "2026-03-31T23:59:59"
+      }
+    },
+    "filtros_excel_datos": {
+      "query": "¿Qué datos de mora y políticas hay disponibles en hojas de cálculo?",
+      "session_id": "v2-filtros-004",
+      "filters": {
+        "file_types": ["xlsx", "csv"]
+      }
+    },
+    "filtros_docx_minutas": {
+      "query": "Encuentra minutas y documentos Word relacionados con SmartRisk.",
+      "session_id": "v2-filtros-005",
+      "filters": {
+        "file_types": ["docx"]
+      }
+    },
+    "out_of_scope": {
+      "query": "¿Quién ganó el mundial de fútbol 2022?",
+      "session_id": "v2-oos-001"
+    },
+    "smalltalk": {
+      "query": "Hola, buenos días",
+      "session_id": "v2-smalltalk-001"
+    }
+  },
+
+  "GET /health": {
+    "_note": "GET sin body. Requiere header x-api-key.",
+    "curl_example": "curl -H 'x-api-key: kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4' http://localhost:44452/health"
+  },
+
+  "curl_snippets": {
+    "ingest_background": "curl -X POST http://localhost:44452/ingest -H 'x-api-key: kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4' -H 'Content-Type: application/json' -d '{\"source\":\"filesystem\",\"incremental\":true}'",
+    "ingest_synchronous": "curl -X POST 'http://localhost:44452/ingest?wait=true' -H 'x-api-key: kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4' -H 'Content-Type: application/json' -d '{\"source\":\"filesystem\",\"directory\":\"/Users/juansolares/Downloads/test\",\"incremental\":true}'",
+    "ingest_status": "curl -H 'x-api-key: kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4' http://localhost:44452/ingest/status/REPLACE_WITH_JOB_ID",
+    "documents_list": "curl -H 'x-api-key: kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4' 'http://localhost:44452/documents?limit=100&offset=0'",
+    "documents_search_smartrisk": "curl -H 'x-api-key: kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4' 'http://localhost:44452/documents?search=smartrisk&limit=50'",
+    "documents_only_pdf": "curl -H 'x-api-key: kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4' 'http://localhost:44452/documents?mime_type=application/pdf&limit=50'",
+    "document_detail": "curl -H 'x-api-key: kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4' 'http://localhost:44452/documents/REPLACE_FILE_ID?include_text=true'",
+    "chat": "curl -X POST http://localhost:44452/chat -H 'x-api-key: kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4' -H 'Content-Type: application/json' -d '{\"query\":\"¿Cómo anulo un cheque en BYTE?\"}'",
+    "chat_v2": "curl -X POST http://localhost:44452/chat/v2 -H 'x-api-key: kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4' -H 'Content-Type: application/json' -d '{\"query\":\"Compara SmartRisk, GeoRisk y BioRisk para Dercas\"}'",
+    "chat_v2_with_filters": "curl -X POST http://localhost:44452/chat/v2 -H 'x-api-key: kjq11PSfXqSlPMBubMJ860Bm1QjcEvJOSdG2G5OHsh4' -H 'Content-Type: application/json' -d '{\"query\":\"Resume el informe de prueba de campo de SmartRisk del 10 de marzo de 2026\",\"filters\":{\"file_types\":[\"pdf\"]}}'"
+  }
+}

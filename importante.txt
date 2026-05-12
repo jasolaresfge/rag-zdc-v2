@@ -1,0 +1,8 @@
+systemctl cat zdc-ragv2.service | grep -E "WorkingDirectory|User"
+sudo -u usrinnofg-pmp mkdir -p /home/usrinnofg-pmp/projects/python/zdc-ragv2/chroma_data
+systemctl cat zdc-ragv2.service | grep -E "User|Group|WorkingDirectory|EnvironmentFile"
+systemctl cat zdc-ragv2.service | grep -E "ProtectHome|ProtectSystem|ReadOnlyPaths|ReadWritePaths|PrivateTmp|DynamicUser"
+
+# funciona
+sudo chown -R usrinnofg-pmp:usrinnofg-pmp /home/usrinnofg-pmp/projects/python/zdc-ragv2/chroma_data
+sudo chmod -R u+rwX /home/usrinnofg-pmp/projects/python/zdc-ragv2/chroma_data

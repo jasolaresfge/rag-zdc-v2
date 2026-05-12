@@ -1,0 +1,24 @@
+
+[Unit]
+Description=ZDC rag Service
+After=network.target
+
+[Service]
+Type=exec
+User=usrinnofg-pmp
+WorkingDirectory=/home/usrinnofg-pmp/projects/python/zdc-ragv2/
+# [FIX-INGEST] --timeout 600: red de seguridad si alguien usa ?wait=true.
+# [FIX-INGEST] --graceful-timeout 60: permite que jobs en background cierren limpios al reiniciar.
+# [FIX-INGEST] --workers 2 --threads 4: menos workers (cada uno carga clients pesados);
+#              más threads atiende sondeos de /ingest/status mientras corre el hilo de ingesta.
+# [FIX-INGEST] sin --max-requests: evita reciclar un worker con un thread de ingesta vivo.
+ExecStart=/home/usrinnofg-pmp/projects/python/zdc-ragv2/.venv/bin/gunicorn main:app --worker-class uvicorn.workers.UvicornWorker --workers 2 --threads 4 --bind 0.0.0.0:44452 --timeout 600 --graceful-timeout 60 --keep-alive 5
+Restart=always
+RestartSec=3
+# [FIX-INGEST] Margen al stop para que jobs en background terminen o aborten limpio.
+TimeoutStopSec=120
+Environment="PYTHONPATH=/home/usrinnofg-pmp/projects/python/zdc-ragv2"
+Environment=DD_INSTRUMENT_SERVICE_WITH_APM=false
+
+[Install]
+WantedBy=multi-user.target
