@@ -100,3 +100,4 @@ aún consuman los endpoints viejos:
 7. **Compat shims**: `/rag_answer` streaming.
 8. **Performance**: paralelismo en ingesta, caching, observabilidad.
 # rag-zdc-v2
+# rag-zdc-v2
